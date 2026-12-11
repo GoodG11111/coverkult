@@ -1,0 +1,45 @@
+{
+ "name": "coverkult",
+ "private": true,
+ "version": "0.1.0",
+ "type": "module",
+ "scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "preview": "vite preview --host",
+  "dist": "vite build && electron-builder --win portable"
+ },
+ "dependencies": {
+  "@supabase/supabase-js": "^2.45.0",
+  "react": "^18.3.1",
+  "react-dom": "^18.3.1",
+  "react-router-dom": "^6.26.0"
+ },
+ "devDependencies": {
+  "@types/react": "^18.3.3",
+  "@types/react-dom": "^18.3.0",
+  "@vitejs/plugin-react": "^4.3.1",
+  "typescript": "^5.5.4",
+  "vite": "^5.4.0",
+  "electron": "^33.0.0",
+  "electron-builder": "^25.1.8"
+ },
+ "main": "electron/main.cjs",
+ "build": {
+  "appId": "com.coverkult.app",
+  "productName": "COVERKULT",
+  "files": [
+   "dist/**",
+   "electron/**"
+  ],
+  "directories": {
+   "output": "release"
+  },
+  "win": {
+   "target": "portable"
+  },
+  "portable": {
+   "artifactName": "COVERKULT.exe"
+  }
+ }
+}
